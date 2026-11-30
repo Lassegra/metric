@@ -5,6 +5,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## Version 1.5.0 (Build 8) – 2026-11-30
+
+### Highlights
+- **Inline Workout Editor (`InlineWorkoutEditor`, `HomeView`, `AppModel`):** Creating (`+ Add` / `⌘N`) and editing custom workouts now happens directly inside the spacious right-hand workspace with live stats and power profile preview instead of a separate modal sheet; scheduled rides can also be cloned into the editor in one click (`Edit Copy`).
+- **Portrait & Narrow Window Layouts (`MetricApp`, `HomeView`, `RideView`, `ZenView`, `SummaryView`, `ZenSummaryView`):** Lowered minimum window width to `500 pt` and added responsive portrait layouts (`height > width`) across Home (top bar + horizontal workout strip), Ride (stacked rows with Next-step preview), Zen (wrapped sensor strip & telemetry pill), and both Summary screens.
+- **Chronological Vertical Intervals & Background Intervals.icu (`HomeView`, `SettingsView`):** Workout intervals in the Home preview now always stack vertically top-to-bottom for clearer scanning; **My Workouts** is the primary full-height library, while **Intervals.icu** sits unobtrusively at the bottom of Settings and the sidebar.
+- **Zen Mode Fixes & Telemetry (`RootView`, `ZenStyle`, `ZenView`):** Fixed the second-entry black-screen bug by replacing the brittle `GeometryReader` reveal mask with a pure `Shape` clip (`ZenRevealClipShape`), unified `.preferredColorScheme`, and UUID-keyed session identity; replaced the misleading terracotta dot on the `Zen` badge; added clickable **Handlebar Remote** status alongside Trainer & Heart Rate; and added live **Cadence (`rpm`)** to the Zen telemetry readout.
+- **Shared 12-Column Invisible Grid & Minimalist 3-Tier Cockpit (`LayoutGrid`, `RideView`, `HomeView`, `SummaryView`, `ZenView`, `ZenSummaryView`):** Introduced a unified `MetricGrid` layout system locking every screen and card to exact column tracks with hard outer clipping (eliminating right-edge overflow and misaligned cards across all portrait, square, and landscape sizes); unified all live sensor statuses (`Trainer`, `Heart Rate`, `Remote`) into a single consistent right-hand cluster; simplified typography strictly to 3 tiers (`primary`, `title`, `meta`) and 2 calm neutral tones; enlarged Current and Next intervals with hover-only details; and streamlined both Ride and Zen pause overlays.
+- **Expanded Built-In Workout Templates (`SampleWorkouts`):** Expanded offline workout templates from 4 to 12 structured rides covering Active Recovery, Endurance Z2, Aerobic Base 90, Tempo 2×20, Sweetspot 3×10 & 2×20, Threshold 2×15, Over-Unders 3×9, VO2max 4×4, Micro-Intervals 30/30, Cadence Play, and Pre-Race Openers.
+- **Cleaner Settings, ERG On by Default, 4 Curated Accents & Demo UI Removed (`SettingsView`, `AppSettings`, `Theme`, `Components`):** Enabled FTMS **ERG control** by default (still toggleable in Settings); removed the Demo Mode toggle from the UI (keeping `--demo` CLI flag for testing); trimmed accent presets to 4 curated colors (`Teal`, `Coral`, `Sage`, `Titanium`) plus `Custom`; and replaced verbose Settings paragraphs with compact `(i)` info popovers.
+- **1-Click In-App Updates Without DMG (`AppUpdater`, `UpdateClient`, `UpdateView`):** Added direct **Install & Relaunch** from verified GitHub Release `Metric.zip` archives with live progress, SHA-256 verification, bundle-ID and `codesign` validation, and atomic bundle replacement (with DMG download fallback when not writable).
+
 ## Version 1.4.0 (Build 7) – 2026-11-25
 
 ### Highlights
